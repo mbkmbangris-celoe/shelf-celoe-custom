@@ -59,7 +59,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalLocations / perPage);
 
     const header: HeaderData = {
-      title: "Locations",
+      title: "Lokasi",
     };
     const modelName = {
       singular: "location",
@@ -104,7 +104,7 @@ export default function LocationsIndexPage() {
           aria-label={`new location`}
           data-test-id="createNewLocation"
         >
-          New location
+          Tambah Lokasi
         </Button>
       </Header>
       <ListContentWrapper>
@@ -122,12 +122,12 @@ export default function LocationsIndexPage() {
           ItemComponent={ListItemContent}
           headerChildren={
             <>
-              <Th>Description</Th>
-              <Th>Parent location</Th>
-              <Th className="whitespace-nowrap">Child locations</Th>
-              <Th>Assets</Th>
-              <Th>Kits</Th>
-              <Th>Actions</Th>
+              <Th>Deskripsi</Th>
+              <Th>Lokasi Induk</Th>
+              <Th className="whitespace-nowrap">Lokasi Anak</Th>
+              <Th>Aset</Th>
+              <Th>Paket aset</Th>
+              <Th>Aksi</Th>
             </>
           }
         />

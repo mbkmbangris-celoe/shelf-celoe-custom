@@ -22,13 +22,13 @@ import When from "../when/when";
 export const userFriendlyAssetStatus = (status: ExtendedAssetStatus) => {
   switch (status) {
     case AssetStatus.IN_CUSTODY:
-      return "In custody";
+      return "Dalam Penanggungjawaban";
     case AssetStatus.CHECKED_OUT:
-      return "Checked out";
+      return "Sedang Dipinjam";
     case "PARTIALLY_CHECKED_IN":
-      return "Already checked in";
+      return "Sebagian Dikembalikan";
     default:
-      return "Available";
+      return "Tersedia";
   }
 };
 

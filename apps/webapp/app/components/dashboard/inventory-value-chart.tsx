@@ -14,9 +14,10 @@ export default function InventoryValueChart() {
     <div className="flex h-full flex-col rounded border border-gray-200 bg-white">
       <div className="flex items-center justify-between border-b px-4 py-3 md:px-6">
         <span className="text-[14px] font-semibold text-gray-900">
-          Inventory value
+          Nilai total Inventaris
         </span>
       </div>
+
       <div className="flex flex-1 items-center justify-center p-6">
         {valueKnownAssets > 0 ? (
           <div className="space-y-3">
@@ -31,13 +32,13 @@ export default function InventoryValueChart() {
                   <ProgressCircle
                     value={(valueKnownAssets / totalAssets) * 100}
                     size="xl"
-                    color="orange"
+                    color="red"
                     className="relative"
                   >
                     <span className="block text-center text-xs font-medium text-gray-600">
-                      Value Known <br />
+                      Nilai Diketahui <br />
                       <span className="block text-[14px] font-semibold leading-6 text-gray-900">
-                        {valueKnownAssets}/{totalAssets} assets
+                        {valueKnownAssets}/{totalAssets} aset
                       </span>
                       {`(${((valueKnownAssets / totalAssets) * 100).toFixed(
                         2
@@ -46,10 +47,12 @@ export default function InventoryValueChart() {
                   </ProgressCircle>
                 )}
               </ClientOnly>
+
               <div className="min-w-0 text-center md:text-right">
                 <Text className="mb-2 !text-[14px] font-medium text-gray-600">
-                  Inventory value
+                  Nilai Inventaris
                 </Text>
+
                 <Text className="mb-3 whitespace-nowrap !text-[22px] font-semibold text-gray-900 md:!text-[30px]">
                   {formatCurrency({
                     value: totalValuation || 0,
@@ -62,10 +65,10 @@ export default function InventoryValueChart() {
           </div>
         ) : (
           <DashboardEmptyState
-            text="No asset values yet"
-            subText="Add valuations to your assets to see your total inventory value here."
+            text="Tidak Ada Nilai Aset"
+            subText="Tambahkan penilaian untuk aset Anda untuk melihat nilai inventaris total di sini."
             ctaTo="/assets"
-            ctaText="Go to assets"
+            ctaText="Lihat Aset"
           />
         )}
       </div>

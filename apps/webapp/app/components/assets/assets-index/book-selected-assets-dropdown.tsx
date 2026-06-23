@@ -56,7 +56,7 @@ function ConditionalActionsDropdown() {
   const { roles } = useUserRoleHelper();
 
   const allSelected = isSelectingAllItems(selectedAssets);
-  const buttonTitle = `Book selection ${
+  const buttonTitle = `Pinjam Aset ${
     !selectedAssets.length
       ? ""
       : allSelected
@@ -75,7 +75,7 @@ function ConditionalActionsDropdown() {
     if (someAssetsPartOfKit) {
       return {
         reason:
-          "Cannot book assets directly because some of the assets are part of a kit.",
+          "Tidak dapat meminjam aset secara langsung karena beberapa aset berada dalam Paket Aset.",
       };
     }
 
@@ -84,12 +84,12 @@ function ConditionalActionsDropdown() {
       (asset) => !asset.availableToBook
     );
     if (someAssetsMarkedUnavailable) {
-      return { reason: "Some of the assets are marked as unavailable." };
+      return { reason: "Beberapa aset tidak tersedia untuk dipinjam." };
     }
 
     /** If user has not selected any asset. */
     if (!selectedAssets.length) {
-      return { reason: "You must select at least 1 asset to book." };
+      return { reason: "Anda harus memilih setidaknya 1 aset untuk meminjam." };
     }
 
     return false;
@@ -186,7 +186,7 @@ function ConditionalActionsDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="bookings"
-                  label="Create new booking"
+                  label="Buat Peminjaman Baru"
                   onClick={closeMenu}
                   disabled={disabledReason}
                 />
@@ -202,7 +202,7 @@ function ConditionalActionsDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="booking-exist"
-                  label="Add to existing"
+                  label="Tambah ke Peminjaman yang Ada"
                   onClick={closeMenu}
                   disabled={disabledReason}
                 />

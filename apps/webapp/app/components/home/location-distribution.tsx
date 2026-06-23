@@ -22,7 +22,7 @@ export default function LocationDistribution() {
     <div className="flex h-full flex-col rounded border border-gray-200 bg-white">
       <div className="flex items-center justify-between border-b px-4 py-3 md:px-6">
         <span className="text-[14px] font-semibold text-gray-900">
-          Top locations
+          Lokasi dengan jumlah aset terbanyak
         </span>
         <div className="flex items-center gap-2">
           <Button
@@ -30,7 +30,7 @@ export default function LocationDistribution() {
             variant="block-link-gray"
             className="!mt-0 text-xs"
           >
-            View all
+            Lihat semua
           </Button>
         </div>
       </div>

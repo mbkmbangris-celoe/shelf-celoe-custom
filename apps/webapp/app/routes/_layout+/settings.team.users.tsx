@@ -86,10 +86,10 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       modelName,
       hasActiveFilters,
       organization,
-      searchFieldLabel: "Search by name or email",
+      searchFieldLabel: "Cari nama atau email",
       searchFieldTooltip: {
-        title: "Search team members",
-        text: "Search team members by first name, last name, or email address.",
+        title: "Cari anggota tim",
+        text: "Cari anggota tim berdasarkan nama atau email.",
       },
     };
   } catch (cause) {
@@ -171,7 +171,7 @@ export default function UserTeamSetting() {
                   className="mt-2 w-full md:mt-0 md:w-max"
                   variant="primary"
                 >
-                  <span className="whitespace-nowrap">Invite a user</span>
+                  <span className="whitespace-nowrap">Undang Pengguna</span>
                 </Button>
               }
             />
@@ -181,21 +181,21 @@ export default function UserTeamSetting() {
         <List
           className="overflow-x-visible md:overflow-x-auto"
           customEmptyStateContent={{
-            title: "No team members yet",
-            text: "Invite team members to collaborate on asset management within your workspace.",
+            title: "Belum ada anggota tim",
+            text: "Undang anggota tim untuk berkolaborasi dalam pengelolaan aset di workspace Anda.",
           }}
           ItemComponent={UserRow}
           headerChildren={
             <>
               <Th>
                 <div className="flex items-center gap-1 [&_svg]:size-[15px]">
-                  Custodies{" "}
-                  <InfoTooltip content="Custodies count includes only direct asset custodies and doesn't count any assets assigned via bookings." />
+                  Penanggung jawab{" "}
+                  <InfoTooltip content="Jumlah tanggung jawab aset hanya menghitung aset yang ditugaskan secara langsung kepada pengguna dan tidak termasuk aset yang dipinjam melalui peminjaman." />
                 </div>
               </Th>
               <Th>Role</Th>
               <Th>Status</Th>
-              <Th>Actions</Th>
+              <Th>Aksi</Th>
             </>
           }
         />

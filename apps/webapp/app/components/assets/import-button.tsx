@@ -24,6 +24,6 @@ export const ImportButton = ({
     }
     title="Import assets"
   >
-    Import
+    Impor
   </Button>
 );

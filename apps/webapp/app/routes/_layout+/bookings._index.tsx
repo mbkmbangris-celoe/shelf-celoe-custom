@@ -320,7 +320,7 @@ export default function BookingsIndexPage({
                 data-test-id="createNewBooking"
                 prefetch="none"
               >
-                New booking
+                Peminjaman Baru
               </Button>
             }
           />
@@ -339,20 +339,20 @@ export default function BookingsIndexPage({
             title: "No bookings yet",
             text: "Bookings let your team reserve assets for specific dates. Create a booking to schedule equipment checkouts and returns.",
             newButtonRoute: "/bookings/new",
-            newButtonContent: "Create your first booking",
+            newButtonContent: "Buat Peminjaman Pertama",
           }}
           ItemComponent={ListBookingsContent}
           headerChildren={
             <>
               <Th />
-              <Th>Assets</Th>
-              <Th>Description</Th>
+              <Th>Aset</Th>
+              <Th>Deskripsi</Th>
 
-              <Th>From</Th>
-              <Th>To</Th>
-              <Th>Tags</Th>
-              <Th>Custodian</Th>
-              <Th>Created by</Th>
+              <Th>Dari</Th>
+              <Th>Sampai</Th>
+              <Th>Tag</Th>
+              <Th>Penanggung Jawab</Th>
+              <Th>Dibuat Oleh</Th>
             </>
           }
           headerExtraContent={

@@ -174,7 +174,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     kits = await updateKitsWithBookingCustodians(kits);
 
     const header = {
-      title: "Kits",
+      title: "Paket Aset",
     };
 
     const modelName = {
@@ -193,13 +193,13 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         modelName,
         search,
         hasActiveFilters,
-        searchFieldLabel: "Search kits",
+        searchFieldLabel: "Cari Paket Aset",
         teamMembers,
         totalTeamMembers,
         currentUserTeamMember,
         searchFieldTooltip: {
-          title: "Search your kits database",
-          text: "Search kits based on name or description.",
+          title: "Cari Paket Aset",
+          text: "Cari paket aset berdasarkan nama, kategori, lokasi, deskripsi, atau status.",
         },
         locations,
         totalLocations,
@@ -246,7 +246,7 @@ export default function KitsIndexPage() {
       <Header>
         {canCreateKit && (
           <Button to="new" role="link" aria-label="new kit">
-            New kit
+            Tambah Paket Aset
           </Button>
         )}
       </Header>
@@ -346,12 +346,12 @@ export default function KitsIndexPage() {
             }}
             headerChildren={
               <>
-                <Th>Category</Th>
-                <Th>Location</Th>
-                <Th>Description</Th>
-                <Th>Assets</Th>
+                <Th>Kategori</Th>
+                <Th>Lokasi</Th>
+                <Th>Deskripsi</Th>
+                <Th>Aset</Th>
                 <Th className="flex items-center gap-1 whitespace-nowrap">
-                  Custodian{" "}
+                  Penanggung jawab{" "}
                   <InfoTooltip
                     iconClassName="size-4"
                     content={
@@ -368,7 +368,7 @@ export default function KitsIndexPage() {
                     }
                   />
                 </Th>
-                <Th>Actions</Th>
+                <Th>Aksi</Th>
               </>
             }
           />

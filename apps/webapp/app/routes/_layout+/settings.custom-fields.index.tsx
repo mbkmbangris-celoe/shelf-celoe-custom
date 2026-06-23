@@ -72,7 +72,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalCustomFields / perPageParam);
 
     const header: HeaderData = {
-      title: "Custom Fields",
+      title: "Field Kustom",
     };
     const modelName = {
       singular: "custom fields",
@@ -111,7 +111,7 @@ export default function CustomFieldsIndexPage() {
   return (
     <>
       <div className="mb-2.5 flex items-center justify-between bg-white md:rounded md:border md:border-gray-200 md:px-6 md:py-5">
-        <h2 className=" text-lg text-gray-900">Custom Fields</h2>
+        <h2 className=" text-lg text-gray-900">Fields Kustom</h2>
         <Button
           to="new"
           role="link"
@@ -122,12 +122,12 @@ export default function CustomFieldsIndexPage() {
             !canCreateMoreCustomFields
               ? {
                   reason:
-                    "You are not able to create more active custom fields within your current plan.",
+                    "Anda tidak dapat membuat lebih banyak bidang kustom aktif dalam rencana Anda saat ini.",
                 }
               : false
           }
         >
-          New custom field
+          Field Kustom Baru
         </Button>
       </div>
       <List
@@ -135,11 +135,11 @@ export default function CustomFieldsIndexPage() {
         ItemComponent={CustomFieldRow}
         headerChildren={
           <>
-            <Th>Categories</Th>
+            <Th>Kategori</Th>
             <Th>Required</Th>
             <Th>Status</Th>
-            <Th>Used on</Th>
-            <Th>Actions</Th>
+            <Th>Digunakan pada</Th>
+            <Th>Aksi</Th>
           </>
         }
       />

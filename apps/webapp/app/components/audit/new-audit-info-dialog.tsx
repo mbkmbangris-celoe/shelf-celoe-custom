@@ -11,20 +11,20 @@ export function NewAuditInfoDialog() {
   return (
     <>
       <Button type="button" onClick={() => setOpen(true)}>
-        New Audit
+        Buat Audit Baru
       </Button>
       <DialogPortal>
         <Dialog
           open={open}
           onClose={handleClose}
           className="w-full sm:w-[500px]"
-          title={<h3 className="text-lg font-semibold">Create a New Audit</h3>}
+          title={<h3 className="text-lg font-semibold">Buat Audit Baru</h3>}
         >
           <div className="px-6 pb-6">
             <p className="mb-6 text-sm text-gray-600">
-              Audits help you verify your asset inventory by checking that
-              expected assets are in their designated locations. Choose how
-              you'd like to create your audit:
+              audit membantu Anda memeriksa kondisi aset Anda dengan
+              membandingkan data yang tercatat dengan keadaan fisik sebenarnya.
+              Pilih metode untuk memulai audit Anda:
             </p>
 
             <div className="space-y-4">
@@ -36,13 +36,12 @@ export function NewAuditInfoDialog() {
                   </div>
                   <div className="flex-1">
                     <h4 className="mb-1 font-medium text-gray-900">
-                      From Assets list (advanced mode)
+                      Dari Daftar Aset (mode lanjutan)
                     </h4>
                     <p className="mb-3 text-sm text-gray-600">
-                      Select specific assets from your inventory to include in
-                      the audit. Perfect for targeted checks of particular
-                      items. Use the actions menu on the Assets page to get
-                      started.
+                      Pilih aset tertentu untuk diaudit. Cocok untuk pemeriksaan
+                      inventaris yang lebih fleksibel atau berbasis proyek.
+                      Gunakan menu aksi pada halaman Aset untuk memulai.
                     </p>
                     <Button
                       to="/assets"
@@ -50,7 +49,7 @@ export function NewAuditInfoDialog() {
                       size="xs"
                       onClick={handleClose}
                     >
-                      Go to Assets
+                      Pergi ke Aset
                     </Button>
                   </div>
                 </div>
@@ -64,12 +63,12 @@ export function NewAuditInfoDialog() {
                   </div>
                   <div className="flex-1">
                     <h4 className="mb-1 font-medium text-gray-900">
-                      From Location page
+                      Dari Halaman Lokasi
                     </h4>
                     <p className="mb-3 text-sm text-gray-600">
-                      Audit all assets assigned to a specific location. Ideal
-                      for room-by-room or area-based inventory checks. Use the
-                      actions menu on the Location page to get started.
+                      Audit semua aset yang ditugaskan ke lokasi tertentu. Ideal
+                      untuk pemeriksaan inventaris berdasarkan ruangan atau
+                      area. Gunakan menu aksi pada halaman Lokasi untuk memulai.
                     </p>
                     <Button
                       to="/locations"
@@ -77,7 +76,7 @@ export function NewAuditInfoDialog() {
                       size="xs"
                       onClick={handleClose}
                     >
-                      Go to Locations
+                      Pergi ke Lokasi
                     </Button>
                   </div>
                 </div>
@@ -90,11 +89,13 @@ export function NewAuditInfoDialog() {
                     <PackageIcon className="size-5 text-green-600" />
                   </div>
                   <div className="flex-1">
-                    <h4 className="mb-1 font-medium text-gray-900">From Kit</h4>
+                    <h4 className="mb-1 font-medium text-gray-900">
+                      Dari Paket Aset
+                    </h4>
                     <p className="mb-3 text-sm text-gray-600">
-                      Audit all assets within a specific kit. Great for
-                      verifying that kit contents are complete. Use the actions
-                      menu on the Kit page to get started.
+                      Audit semua aset dalam paket tertentu. Sangat cocok untuk
+                      memverifikasi bahwa isi paket lengkap. Gunakan menu aksi
+                      pada halaman Paket untuk memulai.
                     </p>
                     <Button
                       to="/kits"
@@ -102,7 +103,7 @@ export function NewAuditInfoDialog() {
                       size="xs"
                       onClick={handleClose}
                     >
-                      Go to Kits
+                      Pergi ke Paket
                     </Button>
                   </div>
                 </div>

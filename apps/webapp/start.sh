@@ -1,4 +1,5 @@
-#!/bin/sh -ex
+#!/bin/sh
+set -ex
 
 # Fly.io Dockerfile entrypoint (configured in fly.toml).
 #

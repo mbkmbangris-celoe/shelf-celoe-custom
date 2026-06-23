@@ -72,7 +72,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalCategories / perPage);
 
     const header: HeaderData = {
-      title: "Categories",
+      title: "Kategori",
     };
     const modelName = {
       singular: "category",
@@ -160,7 +160,7 @@ export default function CategoriesPage() {
           aria-label={`new category`}
           data-test-id="createNewCategory"
         >
-          New category
+          Tambah Kategori
         </Button>
       </Header>
       <ListContentWrapper>
@@ -179,9 +179,9 @@ export default function CategoriesPage() {
           ItemComponent={CategoryItem}
           headerChildren={
             <>
-              <Th>Description</Th>
-              <Th>Assets</Th>
-              <Th>Actions</Th>
+              <Th>Deskripsi</Th>
+              <Th>Aset</Th>
+              <Th>Aksi</Th>
             </>
           }
         />

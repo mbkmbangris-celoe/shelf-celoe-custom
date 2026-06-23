@@ -72,9 +72,9 @@ export const meta = () => [{ title: appendToMetaTitle("Manage kit assets") }];
 type LoaderData = typeof loader;
 
 const ASSET_KIT_FILTERS = [
-  { label: "All assets", value: "ALL" },
-  { label: "Not in any kit", value: "NOT_IN_KIT" },
-  { label: "In other kits", value: "IN_OTHER_KITS" },
+  { label: "Semua Aset", value: "ALL" },
+  { label: "Belum Masuk Paket", value: "NOT_IN_KIT" },
+  { label: "Sudah di Paket Lain", value: "IN_OTHER_KITS" },
 ];
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
@@ -144,13 +144,13 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     return payload({
       header: {
-        title: `Add assets for ${kit.name}`,
-        subHeading: "Fill up the kit with the assets of your choice.",
+        title: `Tambah Aset ke ${kit.name}`,
+        subHeading: "Pilih aset yang akan dimasukkan ke dalam paket aset.",
       },
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: "Cari aset",
       searchFieldTooltip: {
-        title: "Search your asset database",
-        text: "Search assets based on asset name or description, category, tag, location, custodian name. Simply separate your keywords by a space: 'Laptop lenovo 2020'.",
+        title: "Cari dalam database aset",
+        text: "Cari aset berdasarkan nama aset, deskripsi, kategori, tag, lokasi, atau penanggung jawab aset.",
       },
       showSidebar: true,
       noScroll: true,
@@ -277,7 +277,7 @@ export default function ManageAssetsInKit() {
                   name="assetKitFilter"
                   items={ASSET_KIT_FILTERS}
                   defaultValue="ALL"
-                  placeholder="Filter by kit"
+                  placeholder="Filter Paket Aset"
                 />
               </div>
             ),
@@ -288,33 +288,33 @@ export default function ManageAssetsInKit() {
         <DynamicDropdown
           trigger={
             <div className="flex h-6 cursor-pointer items-center gap-2">
-              Categories <ChevronRight className="hidden rotate-90 md:inline" />
+              Kategori <ChevronRight className="hidden rotate-90 md:inline" />
             </div>
           }
           model={{ name: "category", queryKey: "name" }}
-          label="Filter by category"
+          label="Filter berdasarkan kategori"
           initialDataKey="categories"
           countKey="totalCategories"
         />
         <DynamicDropdown
           trigger={
             <div className="flex h-6 cursor-pointer items-center gap-2">
-              Tags <ChevronRight className="hidden rotate-90 md:inline" />
+              Tag <ChevronRight className="hidden rotate-90 md:inline" />
             </div>
           }
           model={{ name: "tag", queryKey: "name" }}
-          label="Filter by tags"
+          label="Filter berdasarkan tag"
           initialDataKey="tags"
           countKey="totalTags"
         />
         <DynamicDropdown
           trigger={
             <div className="flex h-6 cursor-pointer items-center gap-2">
-              Locations <ChevronRight className="hidden rotate-90 md:inline" />
+              Lokasi <ChevronRight className="hidden rotate-90 md:inline" />
             </div>
           }
           model={{ name: "location", queryKey: "name" }}
-          label="Filter by Location"
+          label="Filter berdasarkan lokasi"
           initialDataKey="locations"
           countKey="totalLocations"
           renderItem={({ metadata }) => (
@@ -350,19 +350,19 @@ export default function ManageAssetsInKit() {
             updateItem(item);
           }}
           customEmptyStateContent={{
-            title: "You haven't added any assets yet.",
-            text: "What are you waiting for? Create your first asset now!",
+            title: "Belum ada aset yang ditambahkan.",
+            text: "Tambahkan aset pertama Anda sekarang.",
             newButtonRoute: "/assets/new",
-            newButtonContent: "New asset",
+            newButtonContent: "Tambah Aset",
           }}
           className="-mx-5 flex h-full flex-col justify-start border-0"
           bulkActions={<> </>}
           headerChildren={
             <>
-              <Th>Kit</Th>
-              <Th>Category</Th>
-              <Th>Tags</Th>
-              <Th>Location</Th>
+              <Th>Paket</Th>
+              <Th>Kategori</Th>
+              <Th>Tag</Th>
+              <Th>Lokasi</Th>
             </>
           }
           disableSelectAllItems={true}
@@ -372,12 +372,12 @@ export default function ManageAssetsInKit() {
       {/* Footer of the modal - fixed at the bottom */}
       <footer className="item-center mt-auto flex shrink-0 justify-between border-t px-6 py-3">
         <p>
-          {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} selected
+          {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} dipilih
         </p>
 
         <div className="flex gap-3">
           <Button variant="secondary" to="..">
-            Close
+            Tutup
           </Button>
           <Form method="post" ref={formRef}>
             {selectedBulkItems.map((asset, i) => (
@@ -392,7 +392,7 @@ export default function ManageAssetsInKit() {
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button type="button" disabled={isSearching}>
-                  Confirm
+                  Simpan
                 </Button>
               </AlertDialogTrigger>
 
@@ -404,7 +404,7 @@ export default function ManageAssetsInKit() {
                     </div>
                   </div>
 
-                  <h3>Add Assets to kit?</h3>
+                  <h3>Tambah Aset ke Paket?</h3>
                 </div>
 
                 <div>
@@ -432,19 +432,19 @@ export default function ManageAssetsInKit() {
                       has no location assigned.
                     </p>
                   )}
-                  <p>Are you sure you want to continue?</p>
+                  <p>Apakah Anda yakin ingin melanjutkan?</p>
                 </div>
 
                 <AlertDialogFooter>
                   <AlertDialogCancel asChild>
                     <Button type="button" variant="secondary">
-                      Cancel
+                      Batal
                     </Button>
                   </AlertDialogCancel>
 
                   <AlertDialogAction asChild>
                     <Button type="button" onClick={handleSubmit}>
-                      Continue
+                      Lanjutkan
                     </Button>
                   </AlertDialogAction>
                 </AlertDialogFooter>

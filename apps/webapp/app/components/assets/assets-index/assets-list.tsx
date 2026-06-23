@@ -75,29 +75,30 @@ export const AssetsList = ({
   const isSwappingMode = modeFetcher?.formData;
   const headerChildren = modeIsSimple ? (
     <>
-      <Th>Category</Th>
-      <Th>Tags</Th>
+      <Th>Kategori</Th>
+      <Th>Label</Th>
       <When truthy={!isUserPage}>
         <Th className="flex items-center gap-1 whitespace-nowrap">
-          Custodian{" "}
+          Penanggung Jawab{" "}
           <InfoTooltip
             iconClassName="size-4"
             content={
               <>
-                <h6>Asset custody</h6>
+                <h6>Kepemilikan Aset</h6>
                 <p>
-                  This column shows if a user has custody of the asset either
-                  via direct assignment or via a booking. If you see{" "}
-                  <GrayBadge>private</GrayBadge> that means you don't have the
-                  permissions to see who has custody of the asset.
+                  Kolom ini menunjukkan apakah pengguna menjadi penanggung jawab
+                  aset, baik melalui penugasan langsung maupun pemesanan. Jika
+                  Anda melihat <GrayBadge>privat</GrayBadge> itu berarti Anda
+                  tidak memiliki izin untuk melihat siapa penanggung jawab aset
+                  ini.
                 </p>
               </>
             }
           />
         </Th>
       </When>
-      <Th>Location</Th>
-      <Th>Actions</Th>
+      <Th>Lokasi</Th>
+      <Th>Aksi</Th>
     </>
   ) : (
     <AdvancedTableHeader columns={columns} />
@@ -122,7 +123,7 @@ export const AssetsList = ({
           className="absolute inset-0 z-[100] flex flex-col items-center  bg-gray-25/95 pt-[30vh]"
         >
           <Spinner />
-          <p className="mt-2">Changing mode...</p>
+          <p className="mt-2">Mengubah mode...</p>
         </m.div>
       </When>
 
@@ -148,7 +149,7 @@ export const AssetsList = ({
                         mainImageExpiration:
                           resource.extendedProps?.mainImageExpiration,
                       }}
-                      alt={`Image of ${resource.title}`}
+                      alt={`Gambar dari ${resource.title}`}
                       className="size-14 rounded border object-cover"
                       withPreview
                     />
@@ -184,7 +185,7 @@ export const AssetsList = ({
             </>
           ) : (
             <List
-              title="Assets"
+              title="Aset"
               ItemComponent={modeIsSimple ? ListAssetContent : AdvancedAssetRow}
               customPagination={<AssetIndexPagination />}
               bulkActions={
@@ -236,7 +237,7 @@ export const ListAssetContent = ({
                   thumbnailImage: item.thumbnailImage,
                   mainImageExpiration: item.mainImageExpiration,
                 }}
-                alt={`Image of ${item.title}`}
+                alt={`Gambar dari ${item.title}`}
                 className="size-full rounded-[4px] border object-cover"
                 withPreview
               />
@@ -335,7 +336,7 @@ function AdvancedModeMobileFallback() {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-2">
       <p className="text-center">
-        Advanced mode is currently not available on mobile.
+        Mode lanjutan saat ini tidak tersedia di perangkat seluler.
       </p>
       <fetcher.Form
         method="post"
@@ -350,7 +351,7 @@ function AdvancedModeMobileFallback() {
         <input type="hidden" name="intent" value="changeMode" />
 
         <Button type="submit" name="mode" value="SIMPLE" disabled={disabled}>
-          Change to simple mode
+          Ubah ke mode sederhana
         </Button>
       </fetcher.Form>
     </div>

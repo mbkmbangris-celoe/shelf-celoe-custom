@@ -66,7 +66,7 @@ export default function RemindersTable({
                     setIsReminderDialogOpen(true);
                   }}
                 >
-                  reminder
+                  Pengingat
                 </Button>
               ) : (
                 "reminder"
@@ -77,13 +77,13 @@ export default function RemindersTable({
         }}
         headerChildren={
           <>
-            <Th>Message</Th>
+            <Th>Pesan</Th>
             <When truthy={!isAssetReminderPage}>
-              <Td>Asset</Td>
+              <Td>Aset</Td>
             </When>
-            <Th>Alert Date</Th>
+            <Th>Tanggal Pengingat</Th>
             <Th>Status</Th>
-            <Th>Users</Th>
+            <Th>Pengguna</Th>
           </>
         }
         extraItemComponentProps={{ isAssetReminderPage }}

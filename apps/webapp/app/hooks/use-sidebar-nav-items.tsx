@@ -96,37 +96,37 @@ export function useSidebarNavItems() {
   const topMenuItems: NavItem[] = [
     {
       type: "child",
-      title: "Admin Dashboard",
+      title: "Dashboard Admin",
       to: "/admin-dashboard/users",
       Icon: ChartLineIcon,
       hidden: !isAdmin,
     },
     {
       type: "label",
-      title: "Asset management",
+      title: "Manajemen Inventaris",
     },
     {
       type: "child",
-      title: "Home",
+      title: "Dashboard",
       to: "/home",
       Icon: HomeIcon,
       hidden: isBaseOrSelfService,
     },
     {
       type: "child",
-      title: "Assets",
+      title: "Aset",
       to: "/assets",
       Icon: PackageOpenIcon,
     },
     {
       type: "child",
-      title: "Kits",
+      title: "Paket Aset",
       to: "/kits",
       Icon: Package,
     },
     {
       type: "child",
-      title: "Categories",
+      title: "Kategori",
       to: "/categories",
       Icon: BoxesIcon,
       hidden: isBaseOrSelfService,
@@ -134,37 +134,37 @@ export function useSidebarNavItems() {
 
     {
       type: "child",
-      title: "Tags",
+      title: "Tag",
       to: "/tags",
       Icon: TagsIcon,
       hidden: isBaseOrSelfService,
     },
     {
       type: "child",
-      title: "Locations",
+      title: "Studio",
       to: "/locations",
       Icon: MapPinIcon,
       hidden: isBaseOrSelfService,
     },
     {
       type: "child",
-      title: "Audits",
+      title: "Audit",
       to: "/audits",
       Icon: ClipboardCheckIcon,
     },
     {
       type: "parent",
-      title: "Bookings",
+      title: "Peminjaman",
       Icon: CalendarRangeIcon,
       disabled: bookingDisabled,
       children: [
         {
-          title: "View Bookings",
+          title: "Daftar Peminjaman",
           to: "/bookings",
           disabled: bookingDisabled,
         },
         {
-          title: "Calendar",
+          title: "Kalender",
           to: "/calendar",
           disabled: bookingDisabled,
         },
@@ -172,62 +172,62 @@ export function useSidebarNavItems() {
     },
     {
       type: "child",
-      title: "Reminders",
+      title: "Pengingat",
       Icon: AlarmClockIcon,
       hidden: isBaseOrSelfService,
       to: "/reminders",
     },
     {
       type: "child",
-      title: "Reports",
+      title: "Laporan",
       Icon: FileBarChartIcon,
       hidden: isBaseOrSelfService,
       to: "/reports",
     },
     {
       type: "label",
-      title: "Organization",
+      title: "Organisasi",
       hidden: isBaseOrSelfService,
     },
     {
       type: "parent",
-      title: "Team",
+      title: "Tim",
       Icon: UsersRoundIcon,
       hidden: isBaseOrSelfService,
       children: [
         {
-          title: "Users",
+          title: "Pengguna",
           to: "/settings/team/users",
           hidden: isPersonalOrganization,
         },
         {
-          title: "Pending invites",
+          title: "Undangan Tertunda",
           to: "/settings/team/invites",
           hidden: isPersonalOrganization,
         },
         {
-          title: "Non-registered members",
+          title: "Anggota Eksternal",
           to: "/settings/team/nrm",
         },
       ],
     },
     {
       type: "parent",
-      title: "Workspace settings",
+      title: "Pengaturan Sistem",
       Icon: SettingsIcon,
       hidden: isBaseOrSelfService,
       children: [
         {
-          title: "General",
+          title: "Umum",
           to: "/settings/general",
         },
         {
-          title: "Bookings",
+          title: "Peminjaman",
           to: "/settings/bookings",
           hidden: isPersonalOrganization,
         },
         {
-          title: "Custom fields",
+          title: "Field Kustom",
           to: "/settings/custom-fields",
         },
       ],
@@ -237,20 +237,20 @@ export function useSidebarNavItems() {
   const bottomMenuItems: NavItem[] = [
     {
       type: "child",
-      title: "Asset labels",
+      title: "Label Aset",
       to: `https://store.shelf.nu/?ref=shelf_webapp_sidebar`,
       Icon: QrCodeIcon,
       target: "_blank",
     },
     {
       type: "child",
-      title: "QR Scanner",
+      title: "Pemindai QR",
       to: "/scanner",
       Icon: ScanBarcodeIcon,
     },
     {
       type: "button",
-      title: "Updates",
+      title: "Pembaruan",
       Icon: BellIcon,
       badge: {
         show: (unreadUpdatesCount || 0) > 0,
@@ -262,7 +262,7 @@ export function useSidebarNavItems() {
     },
     {
       type: "button",
-      title: "Questions/Feedback",
+      title: "Bantuan & Masukan",
       Icon: MessageCircleIcon,
       onClick: () => {
         // Handled by FeedbackNavItem in sidebar-nav.tsx

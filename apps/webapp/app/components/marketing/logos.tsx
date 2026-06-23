@@ -31,7 +31,7 @@ export const ShelfSidebarLogo = ({ minimized }: { minimized: boolean }) => {
     <>
       <img
         src="/static/images/shelf-symbol.png"
-        alt="Shelf Logo"
+        alt="CELOE"
         className="mx-1.5 inline h-[32px]"
       />
       <When truthy={!minimized}>

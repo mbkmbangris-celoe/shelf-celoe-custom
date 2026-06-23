@@ -17,7 +17,7 @@ export default function AssetsByStatusChart() {
     <div className="flex h-full flex-col rounded border border-gray-200 bg-white">
       <div className="flex items-center justify-between border-b px-4 py-3 md:px-6">
         <span className="text-[14px] font-semibold text-gray-900">
-          Assets by status
+          Status Aset
         </span>
         <div className="flex items-center gap-2">
           <Button
@@ -25,7 +25,7 @@ export default function AssetsByStatusChart() {
             variant="block-link-gray"
             className="!mt-0 text-xs"
           >
-            View all
+            Lihat semua
           </Button>
         </div>
       </div>
@@ -39,7 +39,7 @@ export default function AssetsByStatusChart() {
                   data={chartData}
                   category="assets"
                   index="status"
-                  colors={["green", "blue", "purple"]}
+                  colors={["red", "rose", "pink"]}
                   showAnimation={true}
                   animationDuration={400}
                 />
@@ -68,10 +68,10 @@ export default function AssetsByStatusChart() {
           </div>
         ) : (
           <DashboardEmptyState
-            text="No assets yet"
-            subText="Add assets to see their status distribution here."
+            text="Tidak Ada Data Status Aset"
+            subText="Status aset akan ditampilkan di sini."
             ctaTo="/assets/new"
-            ctaText="Create an asset"
+            ctaText="Buat Aset"
           />
         )}
       </div>

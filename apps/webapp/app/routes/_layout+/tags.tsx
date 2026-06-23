@@ -74,7 +74,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalTags / perPage);
 
     const header: HeaderData = {
-      title: "Tags",
+      title: "Tag",
     };
     const modelName = {
       singular: "tag",
@@ -164,7 +164,7 @@ export default function CategoriesPage() {
           aria-label={`new tag`}
           data-test-id="createNewTag"
         >
-          New tag
+          Tambah Tag
         </Button>
       </Header>
       <ListContentWrapper>
@@ -187,9 +187,9 @@ export default function CategoriesPage() {
           ItemComponent={TagItem}
           headerChildren={
             <>
-              <Th>Description</Th>
-              <Th>Use for</Th>
-              <Th>Actions</Th>
+              <Th>Deskripsi</Th>
+              <Th>Digunakan Untuk</Th>
+              <Th>Aksi</Th>
             </>
           }
         />

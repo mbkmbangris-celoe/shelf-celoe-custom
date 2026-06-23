@@ -22,7 +22,7 @@ export const config: Config = {
     symbol: "/static/images/shelf-symbol.png",
   },
   faviconPath: "/static/favicon.ico",
-  emailPrimaryColor: "#EF6820",
+  emailPrimaryColor: "#E2231A",
   showHowDidYouFindUs: SHOW_HOW_DID_YOU_FIND_US || false,
   collectBusinessIntel:
     COLLECT_BUSINESS_INTEL || SHOW_HOW_DID_YOU_FIND_US || false,

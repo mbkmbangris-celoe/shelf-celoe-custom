@@ -51,8 +51,9 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 
   // Standard header object for app Header component
   const header = {
-    title: "Reports",
-    subHeading: "Track and analyze your asset management operations",
+    title: "Laporan",
+    subHeading:
+      "Analisis dan pemantauan pengelolaan aset serta aktivitas peminjaman",
   };
 
   return data({

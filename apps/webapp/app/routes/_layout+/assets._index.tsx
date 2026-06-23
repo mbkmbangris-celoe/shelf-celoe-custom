@@ -352,10 +352,10 @@ export default function AssetIndexPage() {
             <Button
               to="new"
               role="link"
-              aria-label={`new asset`}
+              aria-label={`tambah aset`}
               data-test-id="createNewAsset"
             >
-              New asset
+              Tambah Aset
             </Button>
           </>
         </When>

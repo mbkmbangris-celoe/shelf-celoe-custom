@@ -36,7 +36,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         request,
       });
 
-    const header: HeaderData = { title: "Reminders" };
+    const header: HeaderData = { title: "Pengingat" };
     const modelName = {
       singular: "reminder",
       plural: "reminders",
@@ -50,10 +50,10 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       page,
       perPage,
       totalPages,
-      searchFieldLabel: "Search reminders",
+      searchFieldLabel: "Cari Pengingat",
       searchFieldTooltip: {
-        title: "Search reminders",
-        text: "Search reminders by reminder name, message, asset name or team member name. Separate your keywords by a comma(,) to search with OR condition. For example: searching 'Laptop, maintenance' will find reminders matching any of these terms.",
+        title: "Pencarian Pengingat",
+        text: "Gunakan pencarian untuk menemukan pengingat aset tertentu. Anda dapat mencari berdasarkan nama aset, deskripsi, atau tag yang terkait dengan pengingat.",
       },
       search,
     });
@@ -96,8 +96,8 @@ export default function Reminders() {
       <Header
         subHeading={
           <>
-            To create a new reminder, navigate to the asset of your choice and
-            use <b>{"Actions > Set Reminder"}</b>
+            Untuk membuat pengingat baru, buka aset yang ingin dipantau lalu
+            gunakan <b>{"Aksi > Set Pengingat"}</b>
           </>
         }
       />
